@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FLA Return Help Desk</title>
+<meta name="claude:search" content="A help desk on the annual return on Foreign Liabilities and Assets (FLA) filed with the Reserve Bank of India under FEMA: browse questions by topic or ask in a chat, check whether an entity must file, value non-resident equity, and fill in draft letters and resolutions. Navy and gold firm styling with references to RBI's FAQ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F3ED,#0F1628);--surface:light-dark(#FFFDF8,#172038);--sunk:light-dark(#ECE8DD,#121A2E);--ink:light-dark(#1B2540,#E8E3D5);--muted:light-dark(#596277,#A4ADC0);
+--navy:light-dark(#1F3864,#A9BEE6);--gold:light-dark(#8A6508,#D9B54A);--gline:light-dark(#B8860B,#C99D2C);--gsoft:light-dark(#F4EAD0,#2E2918);--line:light-dark(#E2DCCB,#28324B);
+--ub:light-dark(#1F3864,#2B4170);--ok:light-dark(#1E6B45,#7FD1A4);--okbg:light-dark(#E3F1E8,#16302A);--warn:light-dark(#9A3412,#F5A97F);--warnbg:light-dark(#FBE8DC,#3A2219);
+--display:Georgia,"Times New Roman",serif;--body:"Carlito",Calibri,"Segoe UI",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--display);color:var(--navy);line-height:1.15;text-wrap:balance}
+button,input,select,textarea{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--gline);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{min-height:100%;display:grid;grid-template-rows:auto auto 1fr;max-width:1240px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px));padding-top:env(safe-area-inset-top,0px)}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;padding-block:20px 14px;border-bottom:2px solid var(--gline)}
+.eyebrow{font-size:14px;font-weight:700;color:var(--gold)}
+header h1{margin:2px 0 0;font-size:clamp(28px,3.6vw,40px)}
+.asof{font-size:15px;color:var(--muted)}.asof b{color:var(--ink)}
+.dates{display:flex;flex-wrap:wrap;gap:8px;padding-block:12px}
+.dates span{font-size:15px;background:var(--gsoft);border-left:3px solid var(--gline);border-radius:0 8px 8px 0;padding:6px 12px}
+.dates b{color:var(--navy)}
+.main{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;min-height:0;padding-bottom:20px}
+nav{position:sticky;top:8px;align-self:start;max-height:calc(100vh - 16px);overflow:auto;display:flex;flex-direction:column;gap:3px;padding-right:4px}
+nav h2{font-size:16px;margin:10px 0 4px}
+.topic{display:flex;justify-content:space-between;gap:8px;align-items:baseline;text-align:left;width:100%;background:transparent;border:0;border-radius:8px;padding:7px 10px;color:var(--ink);cursor:pointer;min-height:38px}
+.topic:hover{background:var(--sunk)}
+.topic[aria-current=true]{background:var(--gsoft);font-weight:700}
+.topic span:last-child{font-size:13px;color:var(--muted)}
+.grp{border-bottom:1px solid var(--line);padding-bottom:4px}
+.grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;border-radius:8px;padding:0 6px 0 4px}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary:hover{background:var(--sunk)}
+.grp>summary h2{margin:0}
+.grp>summary::after{content:'';width:8px;height:8px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg);transition:transform .15s;flex:none;margin-right:6px}
+.grp[open]>summary::after{transform:rotate(45deg)}
+.grp>div{display:flex;flex-direction:column;gap:3px;padding:2px 0 6px}
+.navnote{margin-top:12px;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.navnote b{color:var(--ink)}
+.mob{display:none!important}
+@media(max-width:860px){.main{grid-template-columns:210px minmax(0,1fr);gap:14px}.topic{font-size:15px;padding:6px 8px}}
+@media(max-width:560px){.main{grid-template-columns:132px minmax(0,1fr);gap:8px}.app{padding-inline:8px}nav h2{font-size:14px}.topic{font-size:13px;padding:5px 6px;min-height:34px}.topic span:last-child{display:none}.navnote{font-size:12px}.log{padding:10px}.msg{max-width:100%}.chatcol form{flex-wrap:wrap}.dochead,.docbody{padding-inline:10px}}
+</style>
+<div class="app">
+<header>
+  <div>
+    <div class="eyebrow">Arora Prem &amp; Associates | Estd 1986 · Chartered Accountants</div>
+    <h1>FLA Return Help Desk</h1>
+    <div class="asof">Annual Return on Foreign Liabilities and Assets under FEMA, 1999 · position as on <b>13 December 2026</b>, based on RBI's FAQ updated 1 July 2026</div>
+  </div>
+</header>
+<div class="dates" aria-label="Key dates">
+  <span><b>15 July 2027:</b> FLA return for 2026-27, positions as on 31 March 2026 and 31 March 2027</span>
+  <span><b>31 December 2026:</b> Annual Performance Report for each overseas investment (a separate ODI filing)</span>
+  <span><b>₹7,500:</b> late submission fee per FLA return</span>
+</div>
+<div class="main">
+  <nav aria-label="Topics">
+    <details class="grp" id="g_topics" open><summary><h2>Browse by topic</h2></summary><div id="topics"></div></details>
+    <details class="grp" id="g_tools"><summary><h2>Tools</h2></summary><div id="toolNav"></div></details>
+    <details class="grp" id="g_tpl"><summary><h2>Draft templates</h2></summary><div id="tplNav"></div></details>
+    <div class="navnote">Need help with a filing? Write to <b>info@aroraprem.com</b> or WhatsApp <b>+91 98188 50770</b>.</div>
+  </nav>
+  <div class="mob" id="mob" aria-label="Topics"></div>
+
+<style>
+.chatcol{display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:560px;height:calc(100vh - 170px);max-height:900px}
+.log{overflow:auto;padding:18px;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:min(760px,94%);display:flex;flex-direction:column;gap:8px}
+.msg.user{align-self:flex-end;background:var(--ub);color:#F6F1E4;padding:10px 14px;border-radius:14px 14px 4px 14px}
+.msg.bot{align-self:flex-start}
+.who{font-size:13px;font-weight:700;color:var(--gold)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:19px}
+.card p{margin:0}.card ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:3px}
+.ai .card{border-left:3px solid var(--gline)}
+.refs{font-size:14px;color:var(--muted)}.refs b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:15px;line-height:1.3;text-align:left;background:var(--surface);color:var(--navy);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;min-height:40px}
+.chip:hover{border-color:var(--gline)}
+.chiplabel{font-size:14px;color:var(--muted)}
+.thinking{color:var(--muted);font-style:italic}
+.note{font-size:14px;color:var(--muted)}
+.chatcol form{display:flex;gap:10px;padding:12px;border-top:1px solid var(--line);background:var(--surface)}
+.chatcol input{flex:1;min-height:44px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.btn{min-height:44px;font-weight:700;background:var(--navy);color:var(--surface);border:0;border-radius:10px;padding:8px 18px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+.linkbtn{background:none;border:0;padding:0;color:var(--gold);text-decoration:underline;cursor:pointer;font-size:15px;align-self:flex-start;min-height:30px}
+</style>
+  <section class="chatcol" id="chat" aria-label="Questions and answers">
+    <div class="log" id="log" aria-live="polite"></div>
+    <form id="form" autocomplete="off">
+      <label for="q" style="position:absolute;left:-9999px">Your question</label>
+      <input type="text" id="q" placeholder="Ask about who files, FLAIR, valuation, revision, late fee…">
+      <button class="btn" id="send">Ask</button><button class="btn ghost" type="button" id="stop" hidden>Stop</button>
+    </form>
+  </section>
+
+<style>
+.docview{background:var(--surface);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column}
+.dochead{position:sticky;top:0;z-index:2;background:var(--surface);border-bottom:1px solid var(--line);padding:14px 20px;display:flex;flex-direction:column;gap:8px;border-radius:14px 14px 0 0}
+.dochead h2{margin:0;font-size:24px}
+.dochead p{margin:0;font-size:15px;color:var(--muted);max-width:78ch}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.docbody{padding:16px 20px 28px;display:flex;flex-direction:column;gap:16px}
+.fields{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 14px}
+.fields summary{cursor:pointer;font-weight:700;color:var(--navy);min-height:30px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px 14px;margin-top:10px}
+.fld{display:flex;flex-direction:column;gap:3px}
+.fld label{font-size:14px;font-weight:700;color:var(--navy)}
+.fld input,.fld select{min-height:42px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+.fld small{font-size:13px;color:var(--muted)}
+.paper{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:26px clamp(16px,4vw,44px);max-width:860px;width:100%;align-self:center;display:flex;flex-direction:column;gap:9px;font-size:16px;line-height:1.55}
+.paper h3{font-size:24px;margin:0;padding-bottom:6px;border-bottom:2px solid var(--gline)}
+.paper h4{font-family:var(--display);font-size:18px;color:var(--navy);margin:12px 0 0}
+.paper p{margin:0}.paper ul,.paper ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:3px}
+.paper .dn{font-size:14px;font-style:italic;color:var(--muted);background:var(--gsoft);border-left:3px solid var(--gline);padding:8px 12px;border-radius:0 6px 6px 0}
+.paper mark{background:#FFE58A;color:#3A2E00;border-radius:3px;padding:0 3px}
+.paper .filled{background:var(--sunk);border-radius:3px;padding:0 2px}
+.res{border-radius:12px;padding:16px 18px;background:var(--navy);color:#fff}
+.res .k{font-size:14px;font-weight:700;color:#E6C46A}
+.res .big{font-family:var(--display);font-size:clamp(24px,3vw,32px);line-height:1.1;margin:4px 0}
+.res p{margin:0;color:#DDE3F0}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.steps li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px}
+.steps .m{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700}
+.steps .y .m{background:var(--okbg);color:var(--ok)}.steps .n .m{background:var(--sunk);color:var(--muted)}.steps .w .m{background:var(--warnbg);color:var(--warn)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.fig{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.fig .k{font-size:13px;color:var(--muted);font-weight:700}.fig .v{font-family:var(--display);font-size:22px;color:var(--navy);font-variant-numeric:tabular-nums}
+.fig.hi{background:var(--gsoft);border-color:var(--gline)}.fig.hi .v{color:var(--gold)}
+</style>
+  <section class="docview" id="docview" hidden aria-label="Tool or template">
+    <div class="dochead">
+      <button type="button" class="linkbtn" id="back">← Back to questions</button>
+      <span class="eyebrow" id="docEyebrow"></span>
+      <h2 id="docTitle"></h2>
+      <p id="docBlurb"></p>
+      <div class="acts" id="docActs"></div>
+      <p class="note" id="docMsg" aria-live="polite"></p>
+    </div>
+    <div class="docbody" id="docBody"></div>
+  </section>
+</div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem('apca-fla-'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('apca-fla-'+k,JSON.stringify(v))}catch(e){}}};
+
+const CATS={basics:'Basics',who:'Who must file',notfile:'When filing is not needed',dates:'Due dates and periods',flair:'FLAIR registration and login',form:'Filling in the form',value:'Valuation and classification',odi:'Overseas investment side',revise:'Provisional and revised returns',late:'Late filing, fee and penalties',special:'IFSC, AIFs, LLPs and firms',other:'Other FEMA reports',firm:'For CA firms'};
+// [category, question, answer (\n = new paragraph, • = bullet), keywords, reference]
+const FAQ=[
+['basics','What is the FLA return?','The Annual Return on Foreign Liabilities and Assets is a statistical return that Indian entities with inward foreign direct investment (FDI) or outward direct investment (ODI) file with the Reserve Bank of India each year. It reports the entity\'s foreign liabilities and foreign assets as on 31 March of the previous year and the current year.\nRBI uses it to compile India\'s International Investment Position and balance of payments statistics, and publishes an annual census based on it.','what is fla foreign liabilities assets return meaning purpose','A.P. (DIR Series) Circular No. 45, 15 March 2011; RBI FAQ, 1 July 2026'],
+['basics','Under which law is it filed?','It is a reporting requirement under the Foreign Exchange Management Act, 1999. The detailed instructions are in RBI\'s Master Direction – Reporting under FEMA, 1999 (updated 24 June 2026) and RBI\'s FAQ on the FLA return (updated 1 July 2026). Where the FAQ and a FEMA notification or Master Direction conflict, the notification or Master Direction prevails.','law fema master direction reporting legal basis circular','Master Direction – Reporting under FEMA, 1999; FEMA s.10(6), 11'],
+['basics','Where is it filed?','Online on RBI\'s Foreign Liabilities and Assets Information Reporting portal (FLAIR) at flair.rbi.org.in. Entities register once and then file each year with the login sent to the authorised person.','where portal flair website online filed submit','RBI FAQ Q4'],
+['basics','Is any fee payable for filing on time?','No. There is no filing fee. A late submission fee applies only where the return is filed after the due date.','fee filing charges cost free','RBI FAQ; A.P. (DIR) Circular 16, 30 Sep 2022'],
+['basics','Do we attach the balance sheet or profit and loss account?','No. The return is filled in online and no balance sheet or profit and loss account is uploaded. Keep the working that ties the figures to the financial statements in your file.','attach balance sheet financial statements upload documents','RBI FAQ Q14'],
+['basics','Who uses the information, and is it confidential?','RBI uses it to compile external sector statistics. It publishes aggregate results, such as the annual census of foreign direct investment, without identifying individual entities. The return does not replace the transaction reports filed on FIRMS, such as FC-GPR and FC-TRS.','confidential use statistics census published','RBI census of FLA'],
+
+['who','Which entities must file the FLA return?','Every Indian entity that has received FDI or made ODI in the reporting year or in any earlier year, and has it outstanding at the end of March of either the previous or the current year. RBI lists:\n• companies within the meaning of section 1(4) of the Companies Act, 2013;\n• limited liability partnerships under the LLP Act, 2008;\n• others, including SEBI-registered Alternative Investment Funds, partnership firms and public-private partnerships.','who must file applicable entities company llp partnership aif ppp applicability','RBI FAQ Q1'],
+['who','We have only outward investment (ODI), no foreign shareholders. Do we file?','Yes. An entity that has made overseas direct investment and has it outstanding must file, even if it has no foreign investors at all. The ODI is reported on the assets side.','odi only outward investment overseas subsidiary no foreign shareholder file','RBI FAQ Q1, Q26'],
+['who','Does a small foreign shareholding (say 1%) trigger filing?','Yes, if the shares are held by a non-resident on a repatriable basis. Holdings below 10% are reported as portfolio investment rather than direct investment, but the entity still has foreign liabilities to report and must file.','small holding 1 percent minority portfolio less than 10 trigger','RBI FAQ Q1, Q19'],
+['who','Does the obligation rest on the Indian entity or the foreign investor?','On the Indian entity. The foreign investor does not file the FLA return.','obligation responsible who files investor indian entity','RBI FAQ Q1'],
+['who','A resident shareholder moved abroad and became a non-resident. Must we file?','Only if the shares are now held on a repatriable basis. Shares held on a non-repatriable basis by an NRI or OCI are not treated as foreign investment, so they do not trigger the FLA return.','resident shareholder became non-resident nri moved abroad repatriable non-repatriable','RBI FAQ Q16, Q17'],
+['who','Are subsidiaries of a foreign company in India covered?','Yes. A wholly owned or partly owned Indian subsidiary of a foreign company has FDI and must file each year while the investment is outstanding.','subsidiary foreign company wos wholly owned indian subsidiary','RBI FAQ Q1'],
+
+['notfile','When is an entity not required to file?','RBI\'s FAQ gives these cases:\n• no FDI or ODI outstanding at the end of March of both the previous and the current year;\n• only share application money received from a non-resident, with no shares yet allotted;\n• shares held by non-residents only on a non-repatriable basis.','not required exempt exemption no need when not file','RBI FAQ Q11–Q13, Q16–Q17'],
+['notfile','All our foreign shareholders sold to residents during the year. Do we still file?','Yes, for the year in which the disinvestment happened, because the investment was outstanding at the end of the previous March. From the following year, if nothing is outstanding at either March date, no return is needed.','disinvestment sold exit transfer to resident foreign shareholder exit','RBI FAQ Q15'],
+['notfile','We received share application money but have not allotted shares. Do we file?','No. Share application money pending allotment alone does not make the entity file. Once shares are allotted and outstanding on a March reference date, filing applies.','share application money pending allotment advance','RBI FAQ Q12'],
+['notfile','Our only foreign link is export receivables or import payables. Do we file?','No. Trade receivables and payables, foreign currency loans or bank balances do not on their own make an entity file. The trigger is FDI or ODI. Once you do file, trade credit and other cross-border positions are reported in the return.','export import receivable payable trade only no fdi file','RBI FAQ Q1, Q11'],
+['notfile','Is a nil return required if there was no transaction during the year?','There is no nil return. If FDI or ODI is outstanding at either March date, the full return is due even if nothing changed during the year. If nothing is outstanding at both dates, nothing is filed.','nil return no transaction no change during year','RBI FAQ Q11'],
+
+['dates','What is the due date?','15 July every year, for positions as on 31 March of that year and the previous year. For 2026-27 the due date is 15 July 2027. RBI has occasionally extended the date (for example to 31 July for FY 2024-25), so check RBI\'s website in June each year.','due date deadline 15 july last date when','RBI FAQ Q2'],
+['dates','Which dates do the figures relate to?','Two reference dates: the end of March of the previous year and the end of March of the current year. Use these dates even if the entity\'s own accounting year ends on another date.','reference date march figures period which year','RBI FAQ Q7'],
+['dates','Our overseas subsidiary\'s year ends in December. Which figures do we report?','End-March figures, based on the entity\'s internal assessment. Where audited March figures are not available, estimate from management accounts and keep the working.','overseas subsidiary december year end different accounting period','RBI FAQ Q28'],
+['dates','Our audit is not finished by 15 July. Can we wait?','No. File by 15 July on unaudited or provisional figures. Once the audit is complete, revise the return through FLAIR with RBI\'s approval.','audit not complete unaudited provisional wait','RBI FAQ Q2, Q6'],
+
+['flair','How does a first-time entity register on FLAIR?','On flair.rbi.org.in choose new entity registration and fill in the identification details (CIN, LLPIN or other identifier, PAN, address, contact details and the authorised person). Upload the verification letter and authority letter in the format the FLAIR user manual prescribes. After RBI verifies the request, a user ID and default password are emailed to the authorised person.','register registration new entity first time flair login create','RBI FAQ Q4; FLAIR user manual'],
+['flair','Who should be the authorised person?','An officer who can answer for the figures, usually the CFO, finance head or company secretary, authorised by the board or by an officer with that power. Use an official email ID, not a personal one, because the login and all RBI communication go there.','authorised person who sign cfo company secretary authority','RBI FAQ Q4'],
+['flair','The authorised person has left, or our email or address has changed. What now?','Send a deactivation request to flareturn@rbi.org.in quoting the CIN, then register again with the new details. RBI\'s FAQ says this takes about one or two working days, so do it well before 15 July.','authorised person left change email address name deactivate reregister','RBI FAQ Q37'],
+['flair','Our CIN changed after the reporting year (for example on conversion). Which CIN do we use?','For a period before the change, file using the old CIN. Register the new CIN for later years.','cin changed conversion old new cin','RBI FAQ Q38'],
+['flair','We have forgotten the password.','Use the password reset option on the FLAIR login page. If the registered email no longer works, follow the deactivation and re-registration route.','password forgot reset login locked','FLAIR portal'],
+['flair','Is there a user manual?','Yes. FLAIR has user manuals for registration and for filling in the form, and RBI publishes FAQs on the FLAIR system (25 March 2026) and on the FLA return (1 July 2026). Read them before starting each year, as fields change.','user manual guide help instructions','RBI FAQ Q4'],
+
+['form','What does the form cover?','In outline:\n• identification of the entity and its authorised person;\n• foreign liabilities: equity and other capital of direct investors, portfolio investment by non-residents, and other investment such as loans, trade credit and other payables to non-residents;\n• foreign assets: overseas direct investment, portfolio investment abroad, and other investment such as loans, trade credit and receivables from non-residents;\n• financial details such as net worth, paid-up capital, and sales and purchases split between India and abroad.','form sections contents what to report structure liabilities assets','RBI FAQ Q18–Q42'],
+['form','How are equity and other capital reported?','For each direct investor (10% or more of voting power), report the value of its equity and, separately, other capital: inter-company loans, trade credit and other payables or receivables between the entity and its direct investor group. Report direct investors by country of the immediate investor, not the ultimate parent.','equity other capital direct investor report country immediate','RBI FAQ Q19, Q27, Q33'],
+['form','How are compulsorily convertible debentures (CCDs) reported?','CCDs are excluded from paid-up capital. If held by the direct investor, report them under other capital. If held by a non-resident who is not a direct investor, report them under portfolio investment.','ccd compulsorily convertible debentures paid up capital report','RBI FAQ Q30'],
+['form','How are preference shares treated?','RBI\'s FAQ distinguishes participating from non-participating preference shares. Participating preference shares form part of equity. Non-participating preference shares are treated as debt-type instruments and reported accordingly. Check the terms of each issue.','preference shares participating non-participating ccps','RBI FAQ Q22'],
+['form','What is reverse investment, and where is it reported?','Where the Indian entity holds less than 10% of its own direct investor, that holding is reverse investment and is reported under the claims (assets) items.','reverse investment holding in parent less than 10 claims','RBI FAQ Q20'],
+['form','Do we report foreign currency balances held in India?','No. Domestic assets and liabilities are excluded even if they are in foreign currency, such as an EEFC account with an Indian bank or a foreign currency loan from an Indian bank.','foreign currency domestic eefc indian bank exclude','RBI FAQ Q34'],
+['form','Which sales and purchases figures are reported?','Only revenue and expenses from regular business operations. Exclude interest and proceeds from selling assets unless they are the primary revenue, capital expenditure and prepaid expenses. IT service companies report their primary income and expenses in the same way.','sales purchases revenue expenses turnover operations','RBI FAQ Q39–Q42'],
+['form','How is net worth calculated?','The form computes net worth automatically from the capital and reserves you enter. Check that the result matches the financial statements, as a mismatch usually points to a wrong sign or a misplaced reserve.','net worth calculated reserves capital automatic','RBI FAQ Q29'],
+['form','How are ECBs and trade credits reported?','External commercial borrowings from non-residents and trade credit owed to foreign suppliers are reported under other investment on the liabilities side, unless they are owed to the direct investor group, in which case they go under other capital. The monthly ECB-2 return continues separately.','ecb external commercial borrowing trade credit loan foreign lender report','RBI FAQ Q27; Master Direction on ECB'],
+['form','How are related parties other than the direct investor handled?','Positions with fellow enterprises, which are entities in the same group that are neither parent nor subsidiary of each other, are reported as direct investment other capital where the group relationship exists. RBI\'s FAQ explains subsidiaries, associates, SPVs and related parties.','related party fellow enterprise group company sister','RBI FAQ Q23–Q25'],
+
+['value','How is non-resident equity valued for an unlisted company?','At market value, using the own funds at book value method: net worth on the reference date multiplied by the percentage held by the non-resident. Use the desk\'s valuation tool for the working.','valuation unlisted market value own funds book value ofbv net worth','RBI FAQ Q31'],
+['value','How is it valued for a listed company?','Number of shares held by non-residents multiplied by the closing price on the last trading day of March.','listed company valuation share price closing','RBI FAQ Q32'],
+['value','What if net worth is negative?','Under the own funds at book value method, the value of equity is then nil or negative in proportion. Report what the method gives and keep the working; do not substitute face value.','negative net worth losses valuation','RBI FAQ Q31'],
+['value','When is an investor a direct investor rather than a portfolio investor?','When it holds 10% or more of the voting power. Below 10%, the holding is portfolio investment. This follows the international Balance of Payments Manual.','direct investor 10 percent portfolio threshold voting power','RBI FAQ Q19'],
+['value','Is FDI reported by country of the immediate or the ultimate investor?','By country of the immediate investor. If a US group invests through a Singapore holding company, the investment is reported against Singapore.','country immediate ultimate investor holding company','RBI FAQ Q33'],
+['value','Our figures changed only because we moved to Ind AS. Do we need to revise?','RBI\'s FAQ says variations arising only from the change to Ind AS can be ignored.','ind as transition variation change accounting','RBI FAQ Q36'],
+
+['odi','How is overseas direct investment reported?','On the assets side, for each overseas entity: the equity held and other capital, such as loans given to and receivables from the overseas entity. Value equity at the Indian entity\'s share of the overseas entity\'s net worth on the reference date.','odi overseas direct investment report assets subsidiary abroad','RBI FAQ Q26–Q28'],
+['odi','Is the FLA return the same as the Annual Performance Report (APR)?','No. The APR is a separate annual report under the Overseas Investment rules for each foreign entity in which the Indian entity has made ODI, due by 31 December each year on that entity\'s audited accounts. File both where both apply.','apr annual performance report odi difference same','Overseas Investment Directions, 2022'],
+['odi','What if the overseas entity\'s accounts are not available?','Report end-March figures from management accounts or your best internal assessment, and keep the working. Revise later if the audited figures differ materially.','overseas accounts not available estimate management accounts','RBI FAQ Q28'],
+
+['revise','Can we file on unaudited figures?','Yes. File by the due date on the available provisional or unaudited figures. That is the safest course when the audit is still open.','unaudited provisional figures file','RBI FAQ Q2, Q6'],
+['revise','How do we revise after the audit?','Raise a request on FLAIR to revise the return and file the revised figures after RBI approves. RBI\'s current FAQ requires approval for a revision whatever the size of the variation. Some older guidance mentioned 30 September as a revision date; follow the current FAQ and the portal.','revise revision audited figures change after audit approval','RBI FAQ Q6, Q10, Q35'],
+['revise','Can we change a return filed for an earlier year?','Yes, with RBI approval through the process on FLAIR.','earlier year change correct previous return','RBI FAQ Q10'],
+['revise','We never filed for some past years. Can we file now?','Yes. Past returns can be filed after the due date with RBI\'s approval. The penalty clause may still be invoked for the delay, so regularise through the late submission fee route.','past years not filed missed old returns backlog','RBI FAQ Q8'],
+
+['late','What happens if the return is filed late or not at all?','Not filing by the due date is a contravention of FEMA, and the penalty clause may be invoked. For delayed filing, RBI allows regularisation by paying a late submission fee (LSF) of ₹7,500 per return.','late not filed consequence penalty violation','RBI FAQ Q3; A.P. (DIR) Circular 16, 30 Sep 2022'],
+['late','How is the late submission fee paid?','Approach the Foreign Exchange Department of the RBI Regional Office that has jurisdiction over the registered office. For FIRMS-related help, RBI also gives helpfirms@rbi.org.in.','pay late submission fee lsf how regional office','RBI FAQ Q9'],
+['late','What is the penalty under FEMA if the matter goes further?','Section 13(1) of FEMA provides for a penalty of up to three times the sum involved where it can be quantified, or up to ₹2 lakh where it cannot, and a further penalty of up to ₹5,000 for each day the contravention continues. A reporting delay can also be compounded. The LSF route is usually the simplest way to regularise a delay.','penalty section 13 fema amount compounding 5000 per day','FEMA s.13(1); FEMA (Compounding Proceedings) Rules'],
+['late','Is the LSF per return or per year of delay?','Per return. Each year\'s return that was filed late carries its own fee.','lsf per return per year multiple years','A.P. (DIR) Circular 16, 30 Sep 2022'],
+
+['special','How does an AIF file?','A SEBI-registered AIF registers on FLAIR, then emails flareturn@rbi.org.in for the Excel format of the AIF return, fills it in and sends it back by email. RBI acknowledges by email after validating it.','aif alternative investment fund file excel email','RBI FAQ Q5'],
+['special','Does an LLP with foreign contribution file?','Yes. An LLP that has received foreign investment, or made ODI, and has it outstanding files like a company, using its LLPIN.','llp limited liability partnership foreign contribution','RBI FAQ Q1'],
+['special','Does a partnership firm file?','Yes, where it has foreign investment or ODI outstanding. RBI lists partnership firms among "others" that file.','partnership firm file','RBI FAQ Q1'],
+['special','Do entities in GIFT City (IFSC) file with RBI?','No. IFSC units follow the instructions of the International Financial Services Centres Authority. But an Indian entity outside the IFSC that has invested in an IFSC entity still files its own FLA return with RBI, and foreign investment into an IFSC subsidiary is classified as inward FDI for balance of payments purposes.','ifsc gift city ifsca unit','RBI FAQ Q43–Q46'],
+['special','Is a startup with convertible notes from a foreign investor covered?','A convertible note issued to a non-resident under the startup rules is a foreign investment instrument. Report it according to its nature and the holder\'s relationship with the startup, and check whether it makes the startup an FLA filer.','startup convertible note investor','FEMA (Non-debt Instruments) Rules; RBI FAQ'],
+
+['other','How is the FLA return different from FC-GPR and FC-TRS?','FC-GPR (issue of shares to non-residents, within 30 days of allotment) and FC-TRS (transfer between residents and non-residents, within 60 days) are transaction reports filed on FIRMS. The FLA return is an annual statement of positions as on 31 March. Filing one does not replace the other.','fc-gpr fc-trs difference firms transaction report','Master Direction – Reporting under FEMA'],
+['other','What other annual FEMA reports may apply?','• Annual Performance Report for each ODI, by 31 December.\n• ECB-2 return each month for external commercial borrowings, within 7 working days of the month end.\n• Form LLP-I and LLP-II for LLP foreign investment, on FIRMS.\nA single compliance calendar helps catch all of them.','other reports apr ecb-2 llp calendar annual fema','Master Direction – Reporting under FEMA'],
+['other','Does the FLA return replace the FC-GPR or the APR?','No. Each serves a different purpose, and missing any of them is a separate contravention.','replace substitute instead','Master Direction – Reporting under FEMA'],
+
+['firm','What should a CA firm collect from the client?','• Shareholding pattern and register of members on both March dates, with residence and repatriation status of each holder.\n• Audited or provisional financial statements for both dates.\n• Details of foreign loans, ECBs, trade credit and other payables and receivables with non-residents.\n• Overseas investments: share of net worth, loans and receivables for each overseas entity.\n• FLAIR login details or authorised person contact.\nThe data request template on this desk lists these items.','checklist information documents collect client data request','—'],
+['firm','What are the most common errors?','• Waiting for the audit and missing 15 July.\n• Reporting face value instead of market value of equity.\n• Reporting the ultimate parent\'s country instead of the immediate investor\'s.\n• Putting CCDs in paid-up capital.\n• Including EEFC balances or foreign currency loans from Indian banks.\n• Not reporting trade receivables and payables with the foreign group.\n• An authorised person\'s email that no longer works.','common errors mistakes pitfalls','RBI FAQ'],
+['firm','Can the statutory auditor prepare and file the FLA return?','Preparing a statistical return is a compliance service. For a company audit client, check the restrictions in section 144 of the Companies Act and the Code of Ethics. Accounting services and management functions are prohibited, so the client\'s management should own the figures and submit the return.','auditor independence prepare file section 144','Companies Act s.144; ICAI Code of Ethics'],
+['firm','Should the auditor check FLA compliance during the audit?','FEMA reporting is part of compliance with laws and regulations (SA 250). Under CARO and the Companies Act there is no specific clause on the FLA return, but non-compliance with FEMA may need reporting or disclosure if material. Ask for the FLAIR acknowledgement for the year.','audit check compliance sa 250 caro acknowledgement','SA 250'],
+];
+
+// Draft templates: lines with "# " title, "## " heading, "- " bullet, "1. " numbered, "> " drafting note, [[Field]] placeholder
+const TPL={
+reso:{t:'Board resolution authorising FLA filing',b:'Authorises an officer to register on FLAIR and file the FLA return and related revisions each year.',x:`# Certified true copy of the resolution passed by the Board of Directors of [[Company name]] at its meeting held on [[Meeting date]] at [[Place]]
+> Drafting note: For an LLP, adapt as a resolution of the designated partners. Check the articles and any delegation already in place.
+"RESOLVED THAT [[Authorised officer name]], [[Authorised officer designation]], be and is hereby authorised to register the Company on the Foreign Liabilities and Assets Information Reporting (FLAIR) portal of the Reserve Bank of India, to act as the authorised person for that purpose, and to prepare, sign and submit the Annual Return on Foreign Liabilities and Assets under the Foreign Exchange Management Act, 1999, and any revision of it, for the reporting year [[Reporting year]] and later years;
+RESOLVED FURTHER THAT the said officer be and is hereby authorised to correspond with the Reserve Bank of India, to request deactivation and re-registration of the Company's FLAIR user where required, and to do all acts necessary to give effect to this resolution."
+For [[Company name]]
+[[Director name]]
+Director · DIN [[DIN]]`},
+auth:{t:'Authority letter for FLAIR registration',b:'Covering letter naming the authorised person. Use the format in the FLAIR user manual where RBI prescribes one; this draft lists the usual content.',x:`# [On the letterhead of [[Company name]]]
+[[Letter date]]
+[Addressee as specified on the FLAIR registration page]
+Reserve Bank of India
+> Drafting note: Address and format as the FLAIR registration screen and user manual specify. Upload signed and scanned.
+Subject: Authorisation for registration on FLAIR and filing of the FLA return
+Dear Sir or Madam,
+We, [[Company name]] (CIN/LLPIN [[CIN]], PAN [[PAN]]), having our registered office at [[Registered address]], authorise [[Authorised officer name]], [[Authorised officer designation]], email [[Official email]], mobile [[Mobile]], to register the entity on the FLAIR portal and to file the Annual Return on Foreign Liabilities and Assets on our behalf.
+This authorisation is given under the resolution of our Board dated [[Meeting date]].
+The specimen signature of the authorised person is given below.
+Specimen signature: ______________________
+Yours faithfully,
+For [[Company name]]
+[[Signatory name]]
+[[Signatory designation]]`},
+revise:{t:'Email requesting approval to revise the FLA return',b:'Request to RBI for approval to revise a filed return after audit or on finding an error.',x:`# To: flareturn@rbi.org.in
+Subject: Request for approval to revise FLA return for [[Reporting year]] – [[Company name]] (CIN [[CIN]])
+> Drafting note: Raise the revision request on FLAIR first where the portal offers it; use this email where RBI asks for one or to follow up.
+Dear Sir or Madam,
+We filed our Annual Return on Foreign Liabilities and Assets for [[Reporting year]] on [[Original filing date]] on the basis of [unaudited / provisional] financial statements.
+Our financial statements for the year ended 31 March [[Year end]] were audited on [[Audit report date]]. The audited figures differ from those reported as follows:
+- [[Item 1]]: reported [[Reported amount 1]], audited [[Audited amount 1]]
+- [[Item 2]]: reported [[Reported amount 2]], audited [[Audited amount 2]]
+We request approval to revise the return through the FLAIR portal.
+Regards,
+[[Authorised officer name]]
+[[Authorised officer designation]], [[Company name]]
+[[Mobile]]`},
+lsf:{t:'Letter to RBI Regional Office for delayed filing (LSF)',b:'Request to regularise a late FLA return by paying the late submission fee.',x:`# [On the letterhead of [[Company name]]]
+[[Letter date]]
+The General Manager
+Foreign Exchange Department
+Reserve Bank of India, [[RBI regional office]]
+Subject: Regularisation of delay in filing Annual Return on Foreign Liabilities and Assets for [[Reporting years delayed]] – payment of late submission fee
+Dear Sir or Madam,
+[[Company name]] (CIN [[CIN]], PAN [[PAN]]), registered office at [[Registered address]], has foreign investment outstanding and is required to file the FLA return each year by 15 July.
+The return for [[Reporting years delayed]] was filed on [[Actual filing dates]], after the due date. The delay arose because [[Reason for delay]].
+We request that the delay be regularised on payment of the late submission fee under A.P. (DIR Series) Circular No. 16 dated 30 September 2022, and that you advise the amount and mode of payment.
+Copies of the FLAIR acknowledgements are enclosed.
+Yours faithfully,
+For [[Company name]]
+[[Signatory name]], [[Signatory designation]]
+Enclosures: FLAIR acknowledgements; Board authority`},
+deact:{t:'Email requesting deactivation of FLAIR user',b:'Used when the authorised person, email, name or address changes, before re-registering.',x:`# To: flareturn@rbi.org.in
+Subject: Request for deactivation of FLAIR user – [[Company name]] (CIN [[CIN]])
+Dear Sir or Madam,
+Our FLAIR user is registered in the name of [[Previous authorised person]] with email [[Previous email]]. [Reason: the authorised person has left the organisation / our registered email has changed / our name or address has changed.]
+We request you to deactivate the existing user so that we can register again with the following details:
+- Authorised person: [[Authorised officer name]], [[Authorised officer designation]]
+- Official email: [[Official email]]
+- Mobile: [[Mobile]]
+Regards,
+[[Authorised officer name]]
+For [[Company name]]`},
+datareq:{t:'Data request to client for FLA filing',b:'APCA\'s checklist to send to a client before preparing the FLA return.',x:`# FLA return [[Reporting year]]: information required from [[Company name]]
+Dear [[Client contact]],
+To prepare your Annual Return on Foreign Liabilities and Assets, due by 15 July [[Due year]], please share the following for both 31 March [[Previous year end]] and 31 March [[Year end]]:
+## Shareholding and foreign investment
+1. Shareholding pattern or partners' contribution, showing each non-resident holder, country, percentage and whether the holding is repatriable.
+2. Any CCDs, preference shares, convertible notes or share warrants held by non-residents, with their terms.
+3. Allotments and transfers involving non-residents during the year, with FC-GPR and FC-TRS acknowledgements.
+## Financial statements
+4. Audited financial statements, or provisional ones if the audit is not complete.
+5. Revenue and expenses from regular operations, split between India and abroad.
+## Other cross-border positions
+6. Loans and ECBs from non-residents, with lender, country and outstanding amounts.
+7. Trade payables to and receivables from foreign parties, separately for group companies.
+8. Advances, deposits and other payables or receivables with non-residents.
+## Overseas investment
+9. For each overseas entity: country, percentage held, its net worth on the March dates, and loans given or receivables from it.
+## FLAIR access
+10. Name, designation and official email of the authorised person, and whether the FLAIR login works.
+Please send these by [[Requested by date]]. If the audit is not complete, we will file on provisional figures by the due date and revise after the audit.
+Regards,
+[[Prepared by]]
+Arora Prem & Associates | Estd 1986`}
+};
+const TOOLS={check:{t:'Do we need to file?',b:'Answer a few questions to see whether the entity must file the FLA return for the reporting year.'},value:{t:'Valuation helper',b:'Market value of non-resident equity in an unlisted entity under the own funds at book value method, and in a listed company at the March closing price.'}};
+
+/* ---------- nav ---------- */
+const counts={};FAQ.forEach(f=>counts[f[0]]=(counts[f[0]]||0)+1);
+$('topics').innerHTML=Object.entries(CATS).map(([k,v])=>`<button class="topic" data-cat="${k}"><span>${v}</span><span>${counts[k]||0}</span></button>`).join('');
+$('toolNav').innerHTML=Object.entries(TOOLS).map(([k,v])=>`<button class="topic" data-tool="${k}"><span>${v.t}</span><span></span></button>`).join('');
+$('tplNav').innerHTML=Object.entries(TPL).map(([k,v])=>`<button class="topic" data-tpl="${k}"><span>${v.t}</span><span></span></button>`).join('');
+$('mob').innerHTML=Object.entries(CATS).map(([k,v])=>`<button class="chip" data-cat="${k}">${v}</button>`).join('')+Object.entries(TOOLS).map(([k,v])=>`<button class="chip" data-tool="${k}">${v.t}</button>`).join('')+Object.entries(TPL).map(([k,v])=>`<button class="chip" data-tpl="${k}">${v.t}</button>`).join('');
+function nav(e){const b=e.target.closest('[data-cat],[data-tool],[data-tpl]');if(!b)return;document.querySelectorAll('.topic').forEach(t=>t.removeAttribute('aria-current'));if(b.classList.contains('topic'))b.setAttribute('aria-current','true');
+  if(b.dataset.cat){showChat();showCat(b.dataset.cat)}else if(b.dataset.tool)openTool(b.dataset.tool);else openTpl(b.dataset.tpl)}
+document.querySelector('nav').addEventListener('click',nav);
+{const st=store.get('groups')||{};for(const g of document.querySelectorAll('.grp')){if(st[g.id]!=null)g.open=st[g.id];g.addEventListener('toggle',()=>{const s=store.get('groups')||{};s[g.id]=g.open;store.set('groups',s)})}}$('mob').addEventListener('click',nav);
+
+/* ---------- chat ---------- */
+const log=$('log');
+const para=t=>{let h='',ul=false;for(const l of String(t).split('\n')){const m=l.match(/^\s*[•\-*]\s+(.*)/);if(m){if(!ul){h+='<ul>';ul=true}h+=`<li>${esc(m[1])}</li>`}else{if(ul){h+='</ul>';ul=false}if(l.trim())h+=`<p>${esc(l)}</p>`}}return h+(ul?'</ul>':'')};
+function add(cls,html){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;log.appendChild(d);d.scrollIntoView({block:'start',behavior:'smooth'});return d}
+function faqCard(i){const f=FAQ[i];const rel=FAQ.map((g,j)=>[g,j]).filter(([g,j])=>g[0]===f[0]&&j!==i).slice(0,3);
+  return`<div class="who">APCA desk · ${esc(CATS[f[0]])}</div><div class="card"><h3>${esc(f[1])}</h3>${para(f[2])}<p class="refs"><b>Reference:</b> ${esc(f[4])}</p></div>${rel.length?`<div class="chiplabel">Related</div><div class="chips">${rel.map(([g,j])=>`<button class="chip" data-q="${j}">${esc(g[1])}</button>`).join('')}</div>`:''}`}
+function showCat(c){add('bot',`<div class="who">APCA desk</div><div class="card"><h3>${esc(CATS[c])}</h3><p class="note">Choose a question.</p><div class="chips">${FAQ.map((f,i)=>[f,i]).filter(([f])=>f[0]===c).map(([f,i])=>`<button class="chip" data-q="${i}">${esc(f[1])}</button>`).join('')}</div></div>`)}
+log.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){add('user',esc(FAQ[+b.dataset.q][1]));add('bot',faqCard(+b.dataset.q));return}const c=e.target.closest('[data-cat],[data-tool],[data-tpl]');if(c)nav(e)});
+add('bot',`<div class="who">APCA desk</div><div class="card"><h3>Ask about the FLA return</h3><p>Browse the questions by topic, or type your own below. Answers follow RBI's FAQ on the FLA return (updated 1 July 2026) and the Master Direction on reporting under FEMA.</p><div class="chips">${[6,12,17,21,37,50].map(i=>`<button class="chip" data-q="${i}">${esc(FAQ[i][1])}</button>`).join('')}</div><div class="chips"><button class="chip" data-tool="check">Do we need to file?</button><button class="chip" data-tool="value">Valuation helper</button><button class="chip" data-tpl="datareq">Client data request</button></div></div>`);
+
+function search(q){const w=q.toLowerCase().split(/[^a-z0-9.]+/).filter(x=>x.length>2);return FAQ.map((f,i)=>{const t=(f[1]+' '+f[2]+' '+f[3]).toLowerCase();let s=0;for(const x of w){if(f[3].includes(x))s+=3;else if(t.includes(x))s+=1}return[s,i]}).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,4)}
+const KB=FAQ.map(f=>`[${CATS[f[0]]}] Q: ${f[1]}\nA: ${f[2]}\nRef: ${f[4]}`).join('\n\n');
+const SYS=`You are the FLA Return Help Desk of Arora Prem & Associates | Estd 1986, Chartered Accountants, India. You answer questions on the Annual Return on Foreign Liabilities and Assets (FLA) filed with the Reserve Bank of India under FEMA, 1999, and closely related FEMA reporting. Today is 13 December 2026.
+Rules: Base answers on the KNOWLEDGE BASE, which follows RBI's FAQ updated 1 July 2026. You may add well-settled FEMA principles; if unsure, say so and say what to check on the RBI website or FLAIR. Never invent circular numbers, dates, fees or form fields. Where facts matter (repatriable or not, holding percentage, which March date), say which facts and give the conditional answer. Plain text, short paragraphs, "- " for lists, no headings, under 220 words. Cite the RBI FAQ question or provision in a final line starting "Reference:". For case-specific help end with: "For help with your filing, contact APCA at info@aroraprem.com or WhatsApp +91 98188 50770."
+KNOWLEDGE BASE:
+`+KB;
+let sample=null,ctl=null;const hist=[];
+if(window.claude&&claude.use)claude.use('sample').then(s=>{sample=s||null}).catch(()=>{});
+$('form').addEventListener('submit',async e=>{e.preventDefault();const q=$('q').value.trim();if(!q||ctl)return;$('q').value='';add('user',esc(q));
+  const hits=search(q);
+  if(!sample){add('bot',hits.length?`<div class="who">APCA desk</div><div class="card"><p class="note">Closest answers from the desk:</p><div class="chips">${hits.map(([,i])=>`<button class="chip" data-q="${i}">${esc(FAQ[i][1])}</button>`).join('')}</div></div>`:`<div class="who">APCA desk</div><div class="card"><p>No close match. Try other words, or browse the topics.</p></div>`);return}
+  const d=add('bot ai',`<div class="who">APCA desk</div><div class="card"><p class="thinking">Thinking…</p></div>`);const card=d.querySelector('.card');
+  hist.push({role:'user',content:q});ctl=new AbortController();$('send').hidden=true;$('stop').hidden=false;
+  try{const r=await sample([{role:'user',content:SYS+'\n\n---\nAnswer the last question in the conversation.'},{role:'assistant',content:'Understood.'},...hist.slice(-8)],{signal:ctl.signal,cache:false,onText:({text})=>{card.innerHTML=para(text)}});
+    card.innerHTML=para(r.text);hist.push({role:'assistant',content:r.text});
+    if(hits.length)d.insertAdjacentHTML('beforeend',`<div class="chiplabel">From the desk</div><div class="chips">${hits.slice(0,3).map(([,i])=>`<button class="chip" data-q="${i}">${esc(FAQ[i][1])}</button>`).join('')}</div>`)}
+  catch(err){hist.pop();if(err&&err.code==='not_granted')sample=null;card.innerHTML=hits.length?`<p class="note">A live answer is not available. Closest answers:</p><div class="chips">${hits.map(([,i])=>`<button class="chip" data-q="${i}">${esc(FAQ[i][1])}</button>`).join('')}</div>`:'<p class="note">A live answer is not available. Please browse the topics.</p>'}
+  finally{ctl=null;$('send').hidden=false;$('stop').hidden=true}});
+$('stop').addEventListener('click',()=>ctl&&ctl.abort());
+
+/* ---------- doc view ---------- */
+function showChat(){$('docview').hidden=true;$('chat').hidden=false}
+$('back').addEventListener('click',showChat);
+function openDoc(eye,t,b){$('chat').hidden=true;$('docview').hidden=false;$('docEyebrow').textContent=eye;$('docTitle').textContent=t;$('docBlurb').textContent=b;$('docMsg').textContent='';$('docview').scrollIntoView({block:'start'})}
+
+/* tools */
+const steps=a=>`<ol class="steps">${a.map(([c,t])=>`<li class="${c}"><span class="m">${c==='y'?'✓':c==='w'?'!':'–'}</span><span>${t}</span></li>`).join('')}</ol>`;
+const inr=n=>(n<0?'-':'')+'₹'+Math.round(Math.abs(n)).toLocaleString('en-IN');
+function openTool(k){openDoc('Tool · position as on 13 December 2026',TOOLS[k].t,TOOLS[k].b);$('docActs').innerHTML='';
+  if(k==='check'){const Q=[['c_type','Type of entity',[['co','Company'],['llp','LLP'],['firm','Partnership firm'],['aif','SEBI-registered AIF'],['ifsc','Unit in GIFT City IFSC'],['other','Other (trust, society, proprietorship)']]],
+   ['c_fdi','Non-resident holding (shares, contribution, CCDs, units) on either 31 March date?',[['rep','Yes, on a repatriable basis'],['nonrep','Yes, but only on a non-repatriable basis'],['app','Only share application money, nothing allotted'],['no','No']]],
+   ['c_odi','Overseas direct investment outstanding on either 31 March date?',[['no','No'],['yes','Yes']]],
+   ['c_exit','Did all non-residents exit during the year?',[['no','No'],['yes','Yes, during the reporting year']]]];
+   const sv=store.get('check')||{};
+   $('docBody').innerHTML=`<div class="fields"><div class="fgrid">${Q.map(([id,l,o])=>`<div class="fld"><label for="${id}">${l}</label><select id="${id}">${o.map(([v,t])=>`<option value="${v}" ${sv[id]===v?'selected':''}>${t}</option>`).join('')}</select></div>`).join('')}</div></div><div id="c_out"></div>`;
+   const run=()=>{const v={};Q.forEach(([id])=>v[id]=$(id).value);store.set('check',v);const st=[];let must=false,why='';
+     if(v.c_type==='ifsc'){st.push(['n','IFSC units follow IFSCA\'s instructions and do not file the FLA return with RBI (FAQ Q43–Q46). An Indian parent outside the IFSC files its own return.']);why='Not with RBI: follow IFSCA'}
+     else if(v.c_type==='other'){st.push(['w','RBI lists companies, LLPs and "others" such as AIFs, partnership firms and PPPs. For a trust, society or proprietorship with foreign investment, write to flareturn@rbi.org.in before deciding.']);why='Confirm with RBI'}
+     else{
+       const fdi=v.c_fdi==='rep',odi=v.c_odi==='yes';
+       if(v.c_fdi==='nonrep')st.push(['n','Holdings on a non-repatriable basis are not foreign investment for this purpose (FAQ Q16–Q17).']);
+       if(v.c_fdi==='app')st.push(['n','Share application money alone does not trigger filing (FAQ Q12).']);
+       if(fdi)st.push(['y','Repatriable non-resident holding outstanding on a March reference date: foreign direct or portfolio investment to report.']);
+       if(odi)st.push(['y','Overseas direct investment outstanding: report it on the assets side (FAQ Q26).']);
+       if(v.c_exit==='yes'&&!fdi&&!odi){st.push(['y','Non-residents exited during the year, so the investment was outstanding at the previous 31 March. File for this year; from next year, no return if nothing is outstanding on either date (FAQ Q15).']);must=true}
+       if(fdi||odi)must=true;
+       if(!must)st.push(['n','No FDI or ODI outstanding on either 31 March date: no return is needed (FAQ Q11).']);
+       if(v.c_type==='aif'&&must)st.push(['w','AIFs register on FLAIR and file in RBI\'s Excel format by email to flareturn@rbi.org.in (FAQ Q5).']);
+       why=must?'File by 15 July 2027':'No FLA return needed';
+       if(must)st.push(['y','File on FLAIR by 15 July 2027 with positions as on 31 March 2026 and 31 March 2027, on provisional figures if the audit is not complete.']);}
+     $('c_out').innerHTML=`<div class="res"><div class="k">Result</div><div class="big">${why}</div><p>Indicative, based on the answers given and RBI's FAQ of 1 July 2026.</p></div>${steps(st)}<p class="note">For help with your filing, contact APCA at info@aroraprem.com or WhatsApp +91 98188 50770.</p>`};
+   Q.forEach(([id])=>$(id).addEventListener('change',run));run()}
+  else{const sv=store.get('value')||{nw:120000000,pct:26,ls:0,sh:0,px:0};
+   $('docBody').innerHTML=`<div class="fields"><b style="color:var(--navy)">Unlisted entity: own funds at book value</b><div class="fgrid"><div class="fld"><label for="v_nw">Net worth on 31 March (₹)</label><input id="v_nw" type="number" inputmode="numeric" value="${sv.nw}"><small>Paid-up capital plus free reserves, as in the form</small></div><div class="fld"><label for="v_pct">Non-resident holding (%)</label><input id="v_pct" type="number" inputmode="decimal" step="0.01" min="0" max="100" value="${sv.pct}"></div></div></div>
+   <div class="fields"><b style="color:var(--navy)">Listed company: March closing price</b><div class="fgrid"><div class="fld"><label for="v_sh">Shares held by non-residents</label><input id="v_sh" type="number" inputmode="numeric" value="${sv.sh}"></div><div class="fld"><label for="v_px">Closing price on last trading day of March (₹)</label><input id="v_px" type="number" inputmode="decimal" step="0.01" value="${sv.px}"></div></div></div><div id="v_out"></div>`;
+   const run=()=>{const nw=+$('v_nw').value||0,p=(+$('v_pct').value||0)/100,sh=+$('v_sh').value||0,px=+$('v_px').value||0;store.set('value',{nw,pct:p*100,sh,px});
+     const u=nw*p,l=sh*px;const cls=p>=.1?'Direct investment (10% or more)':p>0?'Portfolio investment (below 10%)':'—';
+     $('v_out').innerHTML=`<div class="figs"><div class="fig hi"><div class="k">Unlisted: value of non-resident equity</div><div class="v">${inr(u)}</div></div><div class="fig"><div class="k">Classification</div><div class="v" style="font-size:18px">${cls}</div></div><div class="fig"><div class="k">Listed: value of non-resident equity</div><div class="v">${inr(l)}</div></div></div>${steps([['y',`Unlisted: ${inr(nw)} × ${(p*100).toFixed(2)}% = ${inr(u)} (FAQ Q31).`],['y',`Listed: ${sh.toLocaleString('en-IN')} shares × ₹${px} = ${inr(l)} (FAQ Q32).`],['n','Exclude CCDs from paid-up capital; report them under other capital or portfolio investment (FAQ Q30).'],['n','Report direct investors by country of the immediate investor (FAQ Q33).']])}`};
+   ['v_nw','v_pct','v_sh','v_px'].forEach(id=>$(id).addEventListener('input',run));run()}}
+
+/* templates */
+let cur=null;
+function fieldsOf(x){return[...new Set([...x.matchAll(/\[\[(.+?)\]\]/g)].map(m=>m[1]))]}
+function renderPaper(){const T=TPL[cur],vals=store.get('fields')||{};let h='',list=null;
+  for(const line of T.x.split('\n')){const fill=s=>esc(s).replace(/\[\[(.+?)\]\]/g,(m,k)=>{const v=vals[k];return v?`<span class="filled">${esc(v)}</span>`:`<mark>${esc(k)}</mark>`});
+    let m;if((m=line.match(/^(\d+)\.\s+(.*)/))){if(list!=='ol'){if(list)h+=`</${list}>`;h+='<ol>';list='ol'}h+=`<li>${fill(m[2])}</li>`;continue}
+    if((m=line.match(/^-\s+(.*)/))){if(list!=='ul'){if(list)h+=`</${list}>`;h+='<ul>';list='ul'}h+=`<li>${fill(m[1])}</li>`;continue}
+    if(list){h+=`</${list}>`;list=null}
+    if(line.startsWith('# '))h+=`<h3>${fill(line.slice(2))}</h3>`;else if(line.startsWith('## '))h+=`<h4>${fill(line.slice(3))}</h4>`;else if(line.startsWith('> '))h+=`<p class="dn">${fill(line.slice(2))}</p>`;else if(line.trim())h+=`<p>${fill(line)}</p>`}
+  if(list)h+=`</${list}>`;$('paper').innerHTML=h;const f=fieldsOf(T.x);$('fillCount').textContent=` · ${f.filter(k=>vals[k]).length} of ${f.length} filled`}
+function openTpl(k){cur=k;const T=TPL[k];openDoc('Draft template · position as on 13 December 2026',T.t,T.b);
+  $('docActs').innerHTML='<button class="btn" id="copyBtn">Copy text</button><button class="btn ghost" id="clearBtn">Clear fields</button>';
+  const vals=store.get('fields')||{};
+  $('docBody').innerHTML=`<details class="fields" open><summary>Fill in your details<span id="fillCount" class="note"></span></summary><div class="fgrid">${fieldsOf(T.x).map((f,i)=>`<div class="fld"><label for="tf${i}">${esc(f)}</label><input id="tf${i}" data-f="${esc(f)}" value="${esc(vals[f]||'')}"></div>`).join('')}</div><p class="note" style="margin:8px 0 0">Entries are kept only in this browser and are shared across templates. Text in square brackets is a choice to make by hand.</p></details><article class="paper" id="paper"></article><p class="note" style="max-width:860px;align-self:center">A starting draft for general guidance. Tailor it to the facts, and use RBI's prescribed format where one exists.</p>`;
+  $('docBody').addEventListener('input',e=>{const el=e.target;if(!el.dataset.f)return;const v=store.get('fields')||{};v[el.dataset.f]=el.value;store.set('fields',v);renderPaper()});
+  $('copyBtn').addEventListener('click',async()=>{const v=store.get('fields')||{};const txt=T.x.split('\n').filter(l=>!l.startsWith('> ')).map(l=>l.replace(/^#+\s/,'')).join('\n').replace(/\[\[(.+?)\]\]/g,(m,k)=>v[k]||'['+k+']');try{await navigator.clipboard.writeText(txt);$('docMsg').textContent='Copied, without the drafting notes.'}catch(e){$('docMsg').textContent='Copy was blocked here. Select the text in the draft and copy it.'}});
+  $('clearBtn').addEventListener('click',()=>{const v=store.get('fields')||{};fieldsOf(T.x).forEach(f=>delete v[f]);store.set('fields',v);openTpl(k)});
+  renderPaper()}
+}
+</script>
+</body>
+</html>
